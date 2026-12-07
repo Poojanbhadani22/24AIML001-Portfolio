@@ -1,11 +1,29 @@
 {
-  "installCommand": "npm ci --prefix Frontend && npm ci --prefix backend/MongoDB/task-manager",
-  "buildCommand": "npm --prefix Frontend run build",
-  "outputDirectory": "Frontend/dist",
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "task-manager": {
+      "root": "backend/MongoDB/task-manager",
+      "framework": "express"
+    },
+    "frontend": {
+      "root": "Frontend",
+      "framework": "vite",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist"
+    }
+  },
   "rewrites": [
     {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "task-manager"
+      }
+    },
+    {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": {
+        "service": "frontend"
+      }
     }
   ]
 }

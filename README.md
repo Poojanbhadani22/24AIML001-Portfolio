@@ -2,7 +2,7 @@
 
 ## Deploy to Vercel
 
-Import this repository as a single Vercel project using the repository root as the project root. The root `vercel.json` builds the Vite frontend and routes `/api` requests to the Express backend.
+Import this repository as a single Vercel project and set the Vercel project root to the repository root (`./`), not `Frontend` or `backend/MongoDB/task-manager`. The root `vercel.json` configures separate Vercel services for the frontend and backend and routes `/api/*` requests to the Express backend. If the Vercel folder picker asks for a directory, select the top-level repository folder.
 
 Add these environment variables in the Vercel project settings:
 
