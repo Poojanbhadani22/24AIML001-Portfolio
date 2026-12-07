@@ -1,7 +1,6 @@
 
 import { useState, useEffect, useCallback } from 'react';
-
-const API = 'http://localhost:3000';
+import API from './api';
 
 function Tasks({ onLogout }) {
   const [tasks, setTasks] = useState([]);

@@ -1,7 +1,6 @@
 
 import { useState } from "react";
-
-const API = "http://localhost:3000";
+import API from "./api";
 
 function Auth({ onLogin }) {
   const [mode, setMode] = useState("login");

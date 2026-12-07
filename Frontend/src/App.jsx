@@ -10,12 +10,11 @@ import Footer from './components/Footer';
 import Home from './Home';
 import Tasks from './Tasks';
 import Auth from './Auth';
+import API from './api';
 
 // Lazy-loaded route components
 const Projects = lazy(() => import('./Projects'));
 const Contact = lazy(() => import('./Contact'));
-
-const API = 'http://localhost:3000';
 
 function App() {
   const [user, setUser] = useState(null);
