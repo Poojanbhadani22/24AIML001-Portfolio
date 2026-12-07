@@ -1,6 +1,4 @@
 
-require("dotenv").config({ path: __dirname + "/.env" });
-
 const express = require("express");
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
@@ -11,18 +9,20 @@ const cache = require('./utils/cache');
 const taskEvents = require('./events');
 require('./listeners');
 
+require("dotenv").config({ path: __dirname + "/.env" });
+
 const Task = require("./models/Task");
 const User = require("./models/User");
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 3000;
 
-const allowedOrigins = [
-    "http://localhost:5173",
-    process.env.FRONTEND_URL
-].filter(Boolean);
-
-app.use(cors({ origin: allowedOrigins }));
+app.use(cors({
+    origin: [
+        "http://localhost:5173",
+        process.env.FRONTEND_URL
+    ].filter(Boolean)
+}));
 
 app.use(express.json());
 

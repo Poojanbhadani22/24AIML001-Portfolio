@@ -1,0 +1,11 @@
+{
+  "installCommand": "npm ci --prefix Frontend && npm ci --prefix backend/MongoDB/task-manager",
+  "buildCommand": "npm --prefix Frontend run build",
+  "outputDirectory": "Frontend/dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

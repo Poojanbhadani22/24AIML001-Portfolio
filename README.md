@@ -2,14 +2,11 @@
 
 ## Deploy to Vercel
 
-Deploy the frontend and API as two Vercel projects from this repository:
+Import this repository as a single Vercel project using the repository root as the project root. The root `vercel.json` builds the Vite frontend and routes `/api` requests to the Express backend.
 
-1. Create a Vercel project with the root directory set to `Frontend`. Vercel detects Vite; use `npm run build` and `dist` if prompted.
-2. Create another Vercel project with the root directory set to `backend/MongoDB/task-manager`. Vercel detects the functions in `api/`.
-3. In the backend project's Vercel environment variables, add:
-   - `MONGO_URI`: your MongoDB Atlas connection string.
-   - `JWT_SECRET`: a long, random secret used to sign login tokens.
-   - `FRONTEND_URL`: the deployed frontend's origin, for example `https://your-frontend-project.vercel.app` (no trailing slash).
-4. After the backend has a deployment URL, add `VITE_API_URL` to the frontend project's Vercel environment variables. Set it to the backend URL followed by `/api`, for example `https://your-backend-project.vercel.app/api`, then redeploy the frontend.
+Add these environment variables in the Vercel project settings:
 
-Vercel assigns the backend's `PORT`; do not set it in Vercel. For local backend development, copy `backend/MongoDB/task-manager/.env.example` to `.env` in that directory and set the variables there. The local API defaults to port `5000`.
+- `MONGO_URI`: your MongoDB Atlas connection string.
+- `JWT_SECRET`: a long, random secret used to sign login tokens.
+
+`FRONTEND_URL` is only needed if the API is called from a different origin; requests from this deployment use the same origin. For local development, create `backend/MongoDB/task-manager/.env` with `MONGO_URI` and `JWT_SECRET`. The frontend uses `http://localhost:3000` locally and `/api` on Vercel.
