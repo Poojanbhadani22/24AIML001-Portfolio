@@ -9,4 +9,4 @@ Add these environment variables in the Vercel project settings:
 - `MONGO_URI`: your MongoDB Atlas connection string.
 - `JWT_SECRET`: a long, random secret used to sign login tokens.
 
-`FRONTEND_URL` is only needed if the API is called from a different origin; requests from this deployment use the same origin. For local development, create `backend/MongoDB/task-manager/.env` with `MONGO_URI` and `JWT_SECRET`. The frontend uses `http://localhost:3000` locally and `/api` on Vercel.
+`FRONTEND_URL` is only needed if the API is called from a different origin; requests from this deployment use the same origin. For local development, copy `backend/MongoDB/task-manager/.env.example` to `backend/MongoDB/task-manager/.env` and replace its placeholders. Do not commit the `.env` file. Vercel supplies `PORT`, so set only `MONGO_URI` and `JWT_SECRET` in Vercel. The frontend uses `http://localhost:3000` locally and `/api` on Vercel.
